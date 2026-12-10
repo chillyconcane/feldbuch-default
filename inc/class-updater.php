@@ -1,0 +1,85 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Aktualisierung aus GitHub-Releases (chillyconcane/feldbuch-default), inklusive automatischer Updates. */
+class Feldbuch_Default_Updater {
+
+	const REPO      = 'chillyconcane/feldbuch-default';
+	const SLUG      = 'feldbuch-default';
+	const TRANSIENT = 'feldbuch_default_latest_release';
+
+	public static function init() {
+		add_action( 'load-update-core.php', array( __CLASS__, 'maybe_flush' ) );
+		add_filter( 'pre_set_site_transient_update_themes', array( __CLASS__, 'check' ) );
+		add_filter( 'auto_update_theme', array( __CLASS__, 'auto' ), 10, 2 );
+		add_filter( 'upgrader_source_selection', array( __CLASS__, 'fix_folder' ), 10, 4 );
+	}
+
+	public static function maybe_flush() {
+		if ( isset( $_GET['force-check'] ) && current_user_can( 'update_themes' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			delete_site_transient( self::TRANSIENT );
+		}
+	}
+
+	private static function latest() {
+		$rel = get_site_transient( self::TRANSIENT );
+		if ( false === $rel ) {
+			$res = wp_remote_get(
+				'https://api.github.com/repos/' . self::REPO . '/releases/latest',
+				array( 'timeout' => 10, 'headers' => array( 'Accept' => 'application/vnd.github+json', 'User-Agent' => 'Feldbuch-Default-Updater' ) )
+			);
+			$rel = array();
+			if ( ! is_wp_error( $res ) && 200 === wp_remote_retrieve_response_code( $res ) ) {
+				$j = json_decode( wp_remote_retrieve_body( $res ), true );
+				if ( is_array( $j ) && ! empty( $j['tag_name'] ) && ! empty( $j['zipball_url'] ) ) {
+					$rel = array( 'version' => ltrim( (string) $j['tag_name'], 'vV' ), 'zip' => (string) $j['zipball_url'], 'url' => (string) ( $j['html_url'] ?? '' ) );
+				}
+			}
+			set_site_transient( self::TRANSIENT, $rel, HOUR_IN_SECONDS );
+		}
+		return empty( $rel ) ? null : $rel;
+	}
+
+	public static function check( $transient ) {
+		if ( ! is_object( $transient ) ) {
+			return $transient;
+		}
+		$rel = self::latest();
+		if ( $rel && version_compare( $rel['version'], FELDBUCH_DEFAULT_VERSION, '>' ) ) {
+			$transient->response[ self::SLUG ] = array(
+				'theme'       => self::SLUG,
+				'new_version' => $rel['version'],
+				'url'         => $rel['url'],
+				'package'     => $rel['zip'],
+				'requires'    => '6.4',
+				'requires_php' => '7.4',
+			);
+		}
+		return $transient;
+	}
+
+	public static function auto( $update, $item ) {
+		if ( isset( $item->theme ) && self::SLUG === $item->theme ) {
+			return (bool) apply_filters( 'feldbuch_default_auto_update', true );
+		}
+		return $update;
+	}
+
+	/** GitHub-ZIPs enthalten einen Ordner "repo-hash"; er muss "feldbuch-default" heißen. */
+	public static function fix_folder( $source, $remote_source, $upgrader, $hook_extra ) {
+		if ( empty( $hook_extra['theme'] ) || self::SLUG !== $hook_extra['theme'] ) {
+			return $source;
+		}
+		$target = trailingslashit( $remote_source ) . self::SLUG . '/';
+		if ( trailingslashit( $source ) === $target ) {
+			return $source;
+		}
+		global $wp_filesystem;
+		if ( $wp_filesystem && $wp_filesystem->move( untrailingslashit( $source ), untrailingslashit( $target ), true ) ) {
+			return $target;
+		}
+		return new WP_Error( 'feldbuch_default_update', 'Theme-Ordner konnte nicht umbenannt werden.' );
+	}
+}
