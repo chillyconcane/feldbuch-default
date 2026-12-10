@@ -23,6 +23,10 @@ Workflow "Release veröffentlichen" (Actions) mit Version und "freigeben" starte
 
 Logo (hell/dunkel; „Nacht" zeigt die dunkle Variante) in der Kopfleiste, Favicon, Muster „agridoc Startseite" mit Illustration (im Editor unter Muster einfügen). Der Theme-Slug `feldbuch-default` bleibt.
 
+## 0.13.0 – Versionsgleichstand
+
+Keine Änderung am Aussehen. Theme und Plugin tragen ab jetzt dieselbe Versionsnummer.
+
 ## 0.6.0 – zwei Menüs
 
 Besucher-Menü (abgemeldet: Willkommen, Funktionen, Vorteile …) und Mitglieder-Menü (angemeldet: Mein Betrieb und Arbeitsseiten). Zuordnung unter Design > Menüs > Positionen (Block-Theme: Menü im Editor anlegen und einer Position zuweisen). Ohne Zuordnung gilt automatisch: Besucher sehen Startseite und alle Seiten ohne App, Mitglieder nur die Seiten mit `[feldbuch]`. Funktionen und Vorteile bleiben per Adresse für alle aufrufbar.
