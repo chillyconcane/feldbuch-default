@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FELDBUCH_DEFAULT_VERSION', '0.4.2' );
+define( 'FELDBUCH_DEFAULT_VERSION', '0.4.3' );
 
 require_once get_template_directory() . '/inc/class-updater.php';
 Feldbuch_Default_Updater::init();

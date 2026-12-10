@@ -3,7 +3,7 @@ Theme Name: Feldbuch Default
 Theme URI: https://github.com/chillyconcane/feldbuch-default
 Author: Peter
 Description: Das Theme für agridoc – Dokumentation leicht gemacht. Schlankes Block-Theme im Erdton-Design für Seiten mit dem Feldbuch-Plugin. Volle Breite, ruhige Kopfleiste, Sand und Waldgrün.
-Version: 0.4.2
+Version: 0.4.3
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -11,7 +11,7 @@ License: GPL-2.0-or-later
 Text Domain: feldbuch-default
 */
 body{-webkit-font-smoothing:antialiased}
-.fbd-header{border-bottom:1px solid var(--wp--preset--color--line);backdrop-filter:blur(8px)}
+.fbd-header{background:var(--wp--preset--color--sand);border-bottom:1px solid var(--wp--preset--color--line);backdrop-filter:blur(8px)}
 .fbd-header .wp-block-site-title a{text-decoration:none}
 .wp-block-navigation a{text-decoration:none}
 .wp-block-navigation .current-menu-item>a,.wp-block-navigation a:hover{color:var(--wp--preset--color--forest)}
