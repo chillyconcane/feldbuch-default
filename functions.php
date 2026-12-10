@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FELDBUCH_DEFAULT_VERSION', '0.5.0' );
+define( 'FELDBUCH_DEFAULT_VERSION', '0.6.0' );
 
 require_once get_template_directory() . '/inc/class-updater.php';
 Feldbuch_Default_Updater::init();
@@ -55,29 +55,62 @@ add_action(
 	}
 );
 
+/** Zwei Menüs: eines für Besucher (abgemeldet), eines für Mitglieder (angemeldet). Zuordnung unter Design → Menüs → Positionen. */
+add_action(
+	'after_setup_theme',
+	function () {
+		register_nav_menus(
+			array(
+				'fbd_visitor' => 'Besucher-Menü (abgemeldet: Willkommen, Funktionen, Vorteile …)',
+				'fbd_member'  => 'Mitglieder-Menü (angemeldet: Mein Betrieb und Arbeitsseiten)',
+			)
+		);
+	}
+);
+
 /**
- * Hauptmenü der Kopfleiste ([fbd_nav]): Startseite plus alle veröffentlichten Seiten (Reihenfolge wie im Editor).
- * Am Handy öffnet es sich hinter einem Symbol (ohne JavaScript).
+ * Hauptmenü der Kopfleiste ([fbd_nav]). Abgemeldete sehen das Besucher-Menü, Angemeldete das Mitglieder-Menü.
+ * Ist für die Position kein Menü zugeordnet, gilt eine automatische Liste:
+ * Besucher = Startseite + alle Seiten ohne App, Mitglieder = nur Seiten mit dem Feldbuch-Shortcode (die App-Seiten).
+ * Funktionen, Vorteile u. a. bleiben per Adresse für alle erreichbar, stehen aber nicht im Menü der Angemeldeten.
+ * Am Handy öffnet sich das Menü hinter einem Symbol (ohne JavaScript).
  */
 add_shortcode(
 	'fbd_nav',
 	function () {
-		$items = array();
-		$cur   = get_queried_object_id();
-		$items[] = array( home_url( '/' ), 'Startseite', is_front_page() );
-		foreach ( get_pages( array( 'sort_column' => 'menu_order,post_title', 'parent' => 0 ) ) as $p ) {
-			if ( (int) get_option( 'page_on_front' ) === (int) $p->ID || (int) get_option( 'page_for_posts' ) === (int) $p->ID ) {
-				continue;
+		$member = is_user_logged_in();
+		$loc    = $member ? 'fbd_member' : 'fbd_visitor';
+		$li     = '';
+		if ( has_nav_menu( $loc ) ) {
+			$li = (string) wp_nav_menu(
+				array(
+					'theme_location' => $loc,
+					'container'      => false,
+					'items_wrap'     => '%3$s',
+					'fallback_cb'    => false,
+					'echo'           => false,
+					'depth'          => 1,
+				)
+			);
+		} else {
+			$items = array();
+			$cur   = get_queried_object_id();
+			if ( ! $member ) {
+				$items[] = array( home_url( '/' ), 'Startseite', is_front_page() );
 			}
-			// die App-Seite ist nur für Angemeldete sichtbar
-			if ( ! is_user_logged_in() && false !== strpos( (string) $p->post_content, '[feldbuch' ) ) {
-				continue;
+			foreach ( get_pages( array( 'sort_column' => 'menu_order,post_title', 'parent' => 0 ) ) as $p ) {
+				if ( (int) get_option( 'page_on_front' ) === (int) $p->ID || (int) get_option( 'page_for_posts' ) === (int) $p->ID ) {
+					continue;
+				}
+				$is_app = false !== strpos( (string) $p->post_content, '[feldbuch' );
+				if ( $is_app !== $member ) {
+					continue; // Besucher: ohne App-Seiten, Mitglieder: nur App-Seiten
+				}
+				$items[] = array( get_permalink( $p ), get_the_title( $p ), (int) $p->ID === (int) $cur );
 			}
-			$items[] = array( get_permalink( $p ), get_the_title( $p ), (int) $p->ID === (int) $cur );
-		}
-		$li = '';
-		foreach ( $items as $i ) {
-			$li .= '<li><a href="' . esc_url( $i[0] ) . '"' . ( $i[2] ? ' aria-current="page"' : '' ) . '>' . esc_html( $i[1] ) . '</a></li>';
+			foreach ( $items as $i ) {
+				$li .= '<li><a href="' . esc_url( $i[0] ) . '"' . ( $i[2] ? ' aria-current="page"' : '' ) . '>' . esc_html( $i[1] ) . '</a></li>';
+			}
 		}
 		return '<nav class="fbd-nav" aria-label="Hauptmenü"><input type="checkbox" id="fbd-burger" class="fbd-burger-cb"><label for="fbd-burger" class="fbd-burger" aria-label="Menü"><span></span><span></span><span></span></label><ul>' . $li . '</ul></nav>';
 	}
