@@ -11,7 +11,7 @@ class Feldbuch_Default_Updater {
 	const TRANSIENT = 'feldbuch_default_latest_release';
 
 	public static function init() {
-		add_action( 'load-update-core.php', array( __CLASS__, 'maybe_flush' ) );
+		add_action( 'load-update-core.php', array( __CLASS__, 'maybe_flush' ), 1 );
 		add_filter( 'pre_set_site_transient_update_themes', array( __CLASS__, 'check' ) );
 		add_filter( 'auto_update_theme', array( __CLASS__, 'auto' ), 10, 2 );
 		add_filter( 'upgrader_source_selection', array( __CLASS__, 'fix_folder' ), 10, 4 );
