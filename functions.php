@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FELDBUCH_DEFAULT_VERSION', '0.4.1' );
+define( 'FELDBUCH_DEFAULT_VERSION', '0.4.2' );
 
 require_once get_template_directory() . '/inc/class-updater.php';
 Feldbuch_Default_Updater::init();
@@ -52,5 +52,29 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'feldbuch-default', get_stylesheet_uri(), array(), FELDBUCH_DEFAULT_VERSION );
+	}
+);
+
+/**
+ * Hauptmenü der Kopfleiste ([fbd_nav]): Startseite plus alle veröffentlichten Seiten (Reihenfolge wie im Editor).
+ * Am Handy öffnet es sich hinter einem Symbol (ohne JavaScript).
+ */
+add_shortcode(
+	'fbd_nav',
+	function () {
+		$items = array();
+		$cur   = get_queried_object_id();
+		$items[] = array( home_url( '/' ), 'Startseite', is_front_page() );
+		foreach ( get_pages( array( 'sort_column' => 'menu_order,post_title', 'parent' => 0 ) ) as $p ) {
+			if ( (int) get_option( 'page_on_front' ) === (int) $p->ID || (int) get_option( 'page_for_posts' ) === (int) $p->ID ) {
+				continue;
+			}
+			$items[] = array( get_permalink( $p ), get_the_title( $p ), (int) $p->ID === (int) $cur );
+		}
+		$li = '';
+		foreach ( $items as $i ) {
+			$li .= '<li><a href="' . esc_url( $i[0] ) . '"' . ( $i[2] ? ' aria-current="page"' : '' ) . '>' . esc_html( $i[1] ) . '</a></li>';
+		}
+		return '<nav class="fbd-nav" aria-label="Hauptmenü"><input type="checkbox" id="fbd-burger" class="fbd-burger-cb"><label for="fbd-burger" class="fbd-burger" aria-label="Menü"><span></span><span></span><span></span></label><ul>' . $li . '</ul></nav>';
 	}
 );

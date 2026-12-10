@@ -3,7 +3,7 @@ Theme Name: Feldbuch Default
 Theme URI: https://github.com/chillyconcane/feldbuch-default
 Author: Peter
 Description: Das Theme für agridoc – Dokumentation leicht gemacht. Schlankes Block-Theme im Erdton-Design für Seiten mit dem Feldbuch-Plugin. Volle Breite, ruhige Kopfleiste, Sand und Waldgrün.
-Version: 0.4.1
+Version: 0.4.2
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -31,7 +31,21 @@ body{-webkit-font-smoothing:antialiased}
 @media(max-width:600px){.fbd-account .fbd-user{display:none}}
 
 .fbd-logo{display:inline-flex;line-height:0}
-.fbd-logo img{height:44px;width:auto;display:block}
-.fbd-slim .fbd-logo img{height:34px}
+.fbd-logo img{height:64px;width:auto;display:block}
+.fbd-slim .fbd-logo img{height:52px}
 .fbd-logo-dark{display:none!important}
-@media(max-width:600px){.fbd-logo img{height:34px}}
+@media(max-width:600px){.fbd-logo img,.fbd-slim .fbd-logo img{height:40px}}
+
+/* Hauptmenü */
+.fbd-nav{position:relative;margin-left:auto;margin-right:12px}
+.fbd-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:500}
+.fbd-nav a{color:var(--wp--preset--color--ink)}
+.fbd-burger-cb{position:absolute;opacity:0;pointer-events:none}
+.fbd-burger{display:none;cursor:pointer;padding:10px;border:1px solid var(--wp--preset--color--line);border-radius:10px}
+.fbd-burger span{display:block;width:22px;height:2px;background:var(--wp--preset--color--forest);margin:4px 0}
+@media(max-width:760px){
+.fbd-burger{display:block}
+.fbd-nav ul{display:none;position:absolute;right:0;top:100%;margin-top:8px;flex-direction:column;gap:0;background:var(--wp--preset--color--white);border:1px solid var(--wp--preset--color--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18);min-width:210px;padding:6px;z-index:1000}
+.fbd-burger-cb:checked~ul{display:flex}
+.fbd-nav li a{display:block;padding:12px 14px;border-bottom:0}
+}
