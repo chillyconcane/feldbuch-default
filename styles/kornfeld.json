@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Kornfeld",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "sand",
+					"name": "Sand",
+					"color": "#fbf6e6"
+				},
+				{
+					"slug": "sand-deep",
+					"name": "Sand dunkel",
+					"color": "#f3ead0"
+				},
+				{
+					"slug": "forest",
+					"name": "Hauptfarbe",
+					"color": "#8a6a12"
+				},
+				{
+					"slug": "leaf",
+					"name": "Zweitfarbe",
+					"color": "#b58a1f"
+				},
+				{
+					"slug": "mist",
+					"name": "Hell",
+					"color": "#f6edc9"
+				},
+				{
+					"slug": "ink",
+					"name": "Tinte",
+					"color": "#2b2410"
+				},
+				{
+					"slug": "muted",
+					"name": "Gedämpft",
+					"color": "#7a6f4a"
+				},
+				{
+					"slug": "line",
+					"name": "Linie",
+					"color": "#eadfb8"
+				},
+				{
+					"slug": "white",
+					"name": "Fläche",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "accent",
+					"name": "Akzent",
+					"color": "#2f5d3a"
+				}
+			]
+		}
+	}
+}

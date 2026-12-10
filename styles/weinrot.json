@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Weinrot",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "sand",
+					"name": "Sand",
+					"color": "#f8f1ee"
+				},
+				{
+					"slug": "sand-deep",
+					"name": "Sand dunkel",
+					"color": "#f0e4df"
+				},
+				{
+					"slug": "forest",
+					"name": "Hauptfarbe",
+					"color": "#7b2231"
+				},
+				{
+					"slug": "leaf",
+					"name": "Zweitfarbe",
+					"color": "#a63a4a"
+				},
+				{
+					"slug": "mist",
+					"name": "Hell",
+					"color": "#f4e3e6"
+				},
+				{
+					"slug": "ink",
+					"name": "Tinte",
+					"color": "#2a1d20"
+				},
+				{
+					"slug": "muted",
+					"name": "Gedämpft",
+					"color": "#7d6a6e"
+				},
+				{
+					"slug": "line",
+					"name": "Linie",
+					"color": "#e8d9d9"
+				},
+				{
+					"slug": "white",
+					"name": "Fläche",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "accent",
+					"name": "Akzent",
+					"color": "#c9a24b"
+				}
+			]
+		}
+	}
+}
