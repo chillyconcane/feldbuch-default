@@ -12,3 +12,9 @@ ZIP-Datei hochladen unter Design > Themes > Theme hinzufügen, aktivieren. Auf d
 
 ## Release
 Workflow "Release veröffentlichen" (Actions) mit Version und "freigeben" starten. `style.css` (Version) und `functions.php` (FELDBUCH_DEFAULT_VERSION) müssen übereinstimmen.
+
+## 0.3.0
+
+- Kopfleiste: Logo und Titel, Hauptmenü (im Editor pflegbar), Anmelden/Abmelden mit Nutzername (`[fbd_account]`), Handy-Menü. Auf der Vorlage „Feldbuch (volle Breite)" kommt eine schmale Kopfleiste mit Menü hinter dem Symbol.
+- Akzentfarbe sichtbar (Kopfleiste, Menü, Knöpfe), in „Wald & Rot" rot.
+- Vorschaubild `screenshot.png`.
