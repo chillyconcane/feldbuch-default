@@ -116,6 +116,11 @@
 			"link": {
 				"color": {
 					"text": "var(--wp--preset--color--forest)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--accent)"
+					}
 				}
 			},
 			"heading": {
@@ -163,6 +168,11 @@
 		{
 			"name": "header",
 			"title": "Kopfleiste",
+			"area": "header"
+		},
+		{
+			"name": "header-slim",
+			"title": "Kopfleiste schmal (Feldbuch-Seite)",
 			"area": "header"
 		},
 		{
