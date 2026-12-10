@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Wald & Rot",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "sand",
+					"name": "Sand",
+					"color": "#f6f1e7"
+				},
+				{
+					"slug": "sand-deep",
+					"name": "Sand dunkel",
+					"color": "#efe8d8"
+				},
+				{
+					"slug": "forest",
+					"name": "Hauptfarbe",
+					"color": "#2f5d3a"
+				},
+				{
+					"slug": "leaf",
+					"name": "Zweitfarbe",
+					"color": "#4a7c3a"
+				},
+				{
+					"slug": "mist",
+					"name": "Hell",
+					"color": "#e8efe1"
+				},
+				{
+					"slug": "ink",
+					"name": "Tinte",
+					"color": "#1f2a22"
+				},
+				{
+					"slug": "muted",
+					"name": "Gedämpft",
+					"color": "#6b7a6e"
+				},
+				{
+					"slug": "line",
+					"name": "Linie",
+					"color": "#e6e0d2"
+				},
+				{
+					"slug": "white",
+					"name": "Fläche",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "accent",
+					"name": "Akzent",
+					"color": "#b3342f"
+				}
+			]
+		}
+	}
+}

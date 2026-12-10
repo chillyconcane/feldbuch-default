@@ -4,6 +4,7 @@ Schlankes Block-Theme im Erdton-Design (Sand, Waldgrün) für Seiten mit dem Plu
 
 - Block-Theme (Full Site Editing), ab WordPress 6.4
 - Seitenvorlage **"Feldbuch (volle Breite)"**: Kopfleiste und die Feldbuch-App auf ganzer Breite, ohne Seitentitel
+- **Stile** unter Design > Editor > Stile: Wald (Standard), Wald & Rot, Weinrot, Nacht, Kornfeld. Das Feldbuch-Plugin übernimmt die Farben des gewählten Stils.
 - Aktualisiert sich selbst aus GitHub-Releases (Repo muss öffentlich sein)
 
 ## Installation

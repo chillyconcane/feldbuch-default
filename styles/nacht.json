@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Nacht",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "sand",
+					"name": "Sand",
+					"color": "#131a15"
+				},
+				{
+					"slug": "sand-deep",
+					"name": "Sand dunkel",
+					"color": "#0f1511"
+				},
+				{
+					"slug": "forest",
+					"name": "Hauptfarbe",
+					"color": "#4a8a4a"
+				},
+				{
+					"slug": "leaf",
+					"name": "Zweitfarbe",
+					"color": "#6aa75a"
+				},
+				{
+					"slug": "mist",
+					"name": "Hell",
+					"color": "#223027"
+				},
+				{
+					"slug": "ink",
+					"name": "Tinte",
+					"color": "#e9efe6"
+				},
+				{
+					"slug": "muted",
+					"name": "Gedämpft",
+					"color": "#9aa99d"
+				},
+				{
+					"slug": "line",
+					"name": "Linie",
+					"color": "#2b362e"
+				},
+				{
+					"slug": "white",
+					"name": "Fläche",
+					"color": "#1b241d"
+				},
+				{
+					"slug": "accent",
+					"name": "Akzent",
+					"color": "#e0a458"
+				}
+			]
+		}
+	}
+}
