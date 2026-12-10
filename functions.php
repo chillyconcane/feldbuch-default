@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FELDBUCH_DEFAULT_VERSION', '0.4.3' );
+define( 'FELDBUCH_DEFAULT_VERSION', '0.5.0' );
 
 require_once get_template_directory() . '/inc/class-updater.php';
 Feldbuch_Default_Updater::init();
@@ -69,6 +69,10 @@ add_shortcode(
 			if ( (int) get_option( 'page_on_front' ) === (int) $p->ID || (int) get_option( 'page_for_posts' ) === (int) $p->ID ) {
 				continue;
 			}
+			// die App-Seite ist nur für Angemeldete sichtbar
+			if ( ! is_user_logged_in() && false !== strpos( (string) $p->post_content, '[feldbuch' ) ) {
+				continue;
+			}
 			$items[] = array( get_permalink( $p ), get_the_title( $p ), (int) $p->ID === (int) $cur );
 		}
 		$li = '';
@@ -76,5 +80,44 @@ add_shortcode(
 			$li .= '<li><a href="' . esc_url( $i[0] ) . '"' . ( $i[2] ? ' aria-current="page"' : '' ) . '>' . esc_html( $i[1] ) . '</a></li>';
 		}
 		return '<nav class="fbd-nav" aria-label="Hauptmenü"><input type="checkbox" id="fbd-burger" class="fbd-burger-cb"><label for="fbd-burger" class="fbd-burger" aria-label="Menü"><span></span><span></span><span></span></label><ul>' . $li . '</ul></nav>';
+	}
+);
+
+/** Seitenbeschreibung (meta description): Auszug der Seite, sonst der Standardsatz. Entfällt, wenn ein SEO-Plugin aktiv ist. */
+add_action(
+	'wp_head',
+	function () {
+		if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || is_404() ) {
+			return;
+		}
+		$default = 'agridoc – Dokumentation leicht gemacht: Flächen, Arbeiten und Pflanzenschutz im Betrieb festhalten und für die Kontrolle ausdrucken.';
+		$text    = '';
+		if ( is_singular() && ! is_front_page() ) {
+			$p    = get_queried_object();
+			$text = $p && ! empty( $p->post_excerpt ) ? $p->post_excerpt : ( $p ? wp_strip_all_tags( strip_shortcodes( (string) $p->post_content ) ) : '' );
+			$text = trim( preg_replace( '/\s+/', ' ', $text ) );
+			if ( mb_strlen( $text ) > 155 ) {
+				$text = mb_substr( $text, 0, 152 ) . '…';
+			}
+		}
+		echo '<meta name="description" content="' . esc_attr( $text ?: $default ) . '">' . "\n";
+	},
+	1
+);
+
+/** Fußzeilen-Links ([fbd_legal]): Datenschutz und Impressum, sobald die Seiten veröffentlicht sind. */
+add_shortcode(
+	'fbd_legal',
+	function () {
+		$out = array();
+		$pp  = (int) get_option( 'wp_page_for_privacy_policy' );
+		if ( $pp && 'publish' === get_post_status( $pp ) ) {
+			$out[] = '<a href="' . esc_url( get_permalink( $pp ) ) . '">Datenschutz</a>';
+		}
+		$imp = get_page_by_path( 'impressum' );
+		if ( $imp && 'publish' === $imp->post_status ) {
+			$out[] = '<a href="' . esc_url( get_permalink( $imp ) ) . '">Impressum</a>';
+		}
+		return $out ? '<p class="has-text-align-center fbd-legal">' . implode( ' · ', $out ) . '</p>' : '';
 	}
 );

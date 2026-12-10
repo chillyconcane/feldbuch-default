@@ -3,7 +3,7 @@
  * Title: agridoc Startseite
  * Slug: feldbuch-default/start
  * Categories: featured
- * Description: Startseite mit Illustration, Claim und Knopf zum Feldbuch.
+ * Description: Startseite mit Illustration, Claim und Knöpfen zu Anmeldung und Funktionen.
  */
 ?>
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"24px","bottom":"40px"}}},"layout":{"type":"constrained"}} -->
@@ -19,7 +19,10 @@
 <!-- /wp:paragraph -->
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/feldbuch/">Zum Feldbuch</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/wp-login.php">Anmelden</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/funktionen/">Funktionen ansehen</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
