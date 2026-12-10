@@ -57,5 +57,8 @@
 				}
 			]
 		}
+	},
+	"styles": {
+		"css": ".fbd-logo-light{display:none!important}.fbd-logo-dark{display:block!important}"
 	}
 }

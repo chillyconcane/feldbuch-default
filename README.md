@@ -18,3 +18,7 @@ Workflow "Release veröffentlichen" (Actions) mit Version und "freigeben" starte
 - Kopfleiste: Logo und Titel, Hauptmenü (im Editor pflegbar), Anmelden/Abmelden mit Nutzername (`[fbd_account]`), Handy-Menü. Auf der Vorlage „Feldbuch (volle Breite)" kommt eine schmale Kopfleiste mit Menü hinter dem Symbol.
 - Akzentfarbe sichtbar (Kopfleiste, Menü, Knöpfe), in „Wald & Rot" rot.
 - Vorschaubild `screenshot.png`.
+
+## 0.4.0 – agridoc
+
+Logo (hell/dunkel; „Nacht" zeigt die dunkle Variante) in der Kopfleiste, Favicon, Muster „agridoc Startseite" mit Illustration (im Editor unter Muster einfügen). Der Theme-Slug `feldbuch-default` bleibt.

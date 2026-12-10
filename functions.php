@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FELDBUCH_DEFAULT_VERSION', '0.3.1' );
+define( 'FELDBUCH_DEFAULT_VERSION', '0.4.0' );
 
 require_once get_template_directory() . '/inc/class-updater.php';
 Feldbuch_Default_Updater::init();
@@ -19,5 +19,30 @@ add_shortcode(
 		global $wp;
 		$here = home_url( add_query_arg( array(), $wp->request ?? '' ) );
 		return '<span class="fbd-account"><a class="fbd-login" href="' . esc_url( wp_login_url( $here ) ) . '">' . esc_html__( 'Anmelden', 'feldbuch-default' ) . '</a></span>';
+	}
+);
+
+/** Logo für die Kopfleiste ([fbd_logo]): helle und dunkle Variante, die Stilvariante „Nacht" blendet die passende ein. */
+add_shortcode(
+	'fbd_logo',
+	function () {
+		$u = get_theme_file_uri( 'assets/images/' );
+		return '<a class="fbd-logo" href="' . esc_url( home_url( '/' ) ) . '" aria-label="agridoc"><img class="fbd-logo-light" src="' . esc_url( $u . 'agridoc-logo.png' ) . '" alt="agridoc – Dokumentation leicht gemacht"><img class="fbd-logo-dark" src="' . esc_url( $u . 'agridoc-logo-dunkel.png' ) . '" alt=""></a>';
+	}
+);
+
+/** Favicon, solange in WordPress kein eigenes Website-Icon gesetzt ist. */
+add_action(
+	'wp_head',
+	function () {
+		if ( ! has_site_icon() ) {
+			echo '<link rel="icon" type="image/svg+xml" href="' . esc_url( get_theme_file_uri( 'assets/images/agridoc-favicon.svg' ) ) . '">' . "\n";
+		}
+	}
+);
+add_action(
+	'admin_head',
+	function () {
+		echo '<link rel="icon" type="image/svg+xml" href="' . esc_url( get_theme_file_uri( 'assets/images/agridoc-favicon.svg' ) ) . '">' . "\n";
 	}
 );
