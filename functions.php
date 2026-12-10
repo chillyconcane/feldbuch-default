@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FELDBUCH_DEFAULT_VERSION', '0.4.0' );
+define( 'FELDBUCH_DEFAULT_VERSION', '0.4.1' );
 
 require_once get_template_directory() . '/inc/class-updater.php';
 Feldbuch_Default_Updater::init();
@@ -44,5 +44,13 @@ add_action(
 	'admin_head',
 	function () {
 		echo '<link rel="icon" type="image/svg+xml" href="' . esc_url( get_theme_file_uri( 'assets/images/agridoc-favicon.svg' ) ) . '">' . "\n";
+	}
+);
+
+/** Block-Themes laden style.css nicht von selbst: hier einbinden (Kopfleiste, Logo, Akzentfarbe). */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'feldbuch-default', get_stylesheet_uri(), array(), FELDBUCH_DEFAULT_VERSION );
 	}
 );
