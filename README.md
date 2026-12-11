@@ -23,6 +23,10 @@ Workflow "Release veröffentlichen" (Actions) mit Version und "freigeben" starte
 
 Logo (hell/dunkel; „Nacht" zeigt die dunkle Variante) in der Kopfleiste, Favicon, Muster „agridoc Startseite" mit Illustration (im Editor unter Muster einfügen). Der Theme-Slug `feldbuch-default` bleibt.
 
+## 0.16.5 – Ruhiger Header und klare An-/Abmeldebuttons
+
+Die Kopfleiste hat nur noch eine feine 1-px-Trennlinie. Der aktive Hauptmenüpunkt ist mit einem 4-px-Balken über die ganze Linkbreite markiert; der Platz ist reserviert, damit die Navigation nicht springt. Bei Unterseiten wird der zugehörige Hauptpunkt markiert, ohne ihm ein falsches `aria-current` zu geben. Am Handy erscheint der Balken links im aufgeklappten Menü. Anmelden und Abmelden sind flächige Buttons in der Hauptfarbe mit weißem Text, 44-px-Ziel und sichtbarem Fokus; „Hilfe“ bleibt ein ruhiger Textlink.
+
 ## 0.16.0 – Versionsgleichstand und Hilfe im Konto-Menü
 
 `fbd_account` zeigt angemeldeten Benutzern „Hilfe“ direkt vor „Abmelden“. Der Link öffnet die App mit `#hilfe`; ohne App-Seite führt er zur statischen Kurzhilfe des Plugins. Theme und Plugin tragen dieselbe Versionsnummer.

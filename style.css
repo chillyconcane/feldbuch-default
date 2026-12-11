@@ -3,7 +3,7 @@ Theme Name: Feldbuch Default
 Theme URI: https://github.com/chillyconcane/feldbuch-default
 Author: Peter
 Description: Das Theme für agridoc – Dokumentation leicht gemacht. Schlankes Block-Theme im Erdton-Design für Seiten mit dem Feldbuch-Plugin. Volle Breite, ruhige Kopfleiste, Sand und Waldgrün.
-Version: 0.16.0
+Version: 0.16.5
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -17,16 +17,21 @@ body{-webkit-font-smoothing:antialiased}
 .wp-block-navigation .current-menu-item>a,.wp-block-navigation a:hover{color:var(--wp--preset--color--forest)}
 .fbd-full{padding:0!important}
 
-/* Akzentfarbe: in „Wald & Rot" rot, sonst Bernstein */
-.fbd-header{border-bottom:3px solid var(--wp--preset--color--accent)}
-.fbd-slim{border-bottom-width:2px}
+/* Kopfleiste: feine Trennlinie, Akzent nur am aktiven Menüpunkt */
+.fbd-header{border-bottom:1px solid var(--wp--preset--color--line)}
+.fbd-slim{border-bottom-width:1px}
 .fbd-brand{gap:10px;align-items:center}
-.fbd-nav a{text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
-.fbd-nav a:hover,.fbd-nav .current-menu-item>a,.fbd-nav [aria-current=page]{color:var(--wp--preset--color--forest);border-bottom-color:var(--wp--preset--color--accent)}
+.fbd-nav a{text-decoration:none;padding:8px 10px;border-bottom:4px solid transparent}
+.fbd-nav a:hover,.fbd-nav .current-menu-item>a,.fbd-nav .current-menu-parent>a,.fbd-nav .current-menu-ancestor>a,.fbd-nav [aria-current=page]{color:var(--wp--preset--color--forest);border-bottom-color:var(--wp--preset--color--accent)}
+.fbd-nav a:focus-visible{outline:3px solid var(--wp--preset--color--accent);outline-offset:3px}
 .fbd-account{display:flex;align-items:center;gap:10px;font-size:.9rem;white-space:nowrap}
 .fbd-account .fbd-user{color:var(--wp--preset--color--muted)}
-.fbd-account a,.fbd-login{text-decoration:none;font-weight:600;color:var(--wp--preset--color--accent);border:1px solid var(--wp--preset--color--accent);border-radius:10px;padding:6px 12px}
-.fbd-account a:hover,.fbd-login:hover{background:var(--wp--preset--color--accent);color:#fff}
+.fbd-account a{text-decoration:none;font-weight:600}
+.fbd-account .fbd-help{color:var(--wp--preset--color--forest);padding:8px 2px;border-bottom:2px solid transparent}
+.fbd-account .fbd-help:hover,.fbd-account .fbd-help:focus-visible{color:var(--wp--preset--color--forest);border-bottom-color:var(--wp--preset--color--accent)}
+.fbd-account .fbd-btn-primary,.fbd-login{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:9px 16px;border:0;border-radius:10px;background:linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,.16)),var(--wp--preset--color--forest);color:#fff;font-weight:600;line-height:1.2}
+.fbd-account .fbd-btn-primary:hover,.fbd-login:hover{background:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.08)),var(--wp--preset--color--forest);color:#fff}
+.fbd-account .fbd-btn-primary:focus-visible,.fbd-login:focus-visible,.fbd-account .fbd-help:focus-visible{outline:3px solid var(--wp--preset--color--accent);outline-offset:3px}
 .fbd-header p{margin:0}
 @media(max-width:600px){.fbd-account .fbd-user{display:none}}
 
@@ -47,5 +52,6 @@ body{-webkit-font-smoothing:antialiased}
 .fbd-burger{display:block}
 .fbd-nav ul{display:none;position:absolute;right:0;top:100%;margin-top:8px;flex-direction:column;gap:0;background:var(--wp--preset--color--white);border:1px solid var(--wp--preset--color--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18);min-width:210px;padding:6px;z-index:1000}
 .fbd-burger-cb:checked~ul{display:flex}
-.fbd-nav li a{display:block;padding:12px 14px;border-bottom:0}
+.fbd-nav li a{display:block;padding:12px 14px;border-bottom:0;border-left:4px solid transparent}
+.fbd-nav li a:hover,.fbd-nav li.current-menu-item>a,.fbd-nav li.current-menu-parent>a,.fbd-nav li.current-menu-ancestor>a,.fbd-nav li a[aria-current=page]{border-left-color:var(--wp--preset--color--accent);background:var(--wp--preset--color--mist)}
 }
