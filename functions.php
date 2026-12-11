@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FELDBUCH_DEFAULT_VERSION', '0.15.6' );
+define( 'FELDBUCH_DEFAULT_VERSION', '0.16.0' );
 
 require_once get_template_directory() . '/inc/class-updater.php';
 Feldbuch_Default_Updater::init();
@@ -13,8 +13,15 @@ add_shortcode(
 	'fbd_account',
 	function () {
 		if ( is_user_logged_in() ) {
-			$u = wp_get_current_user();
-			return '<span class="fbd-account"><span class="fbd-user">' . esc_html( $u->display_name ) . '</span><a href="' . esc_url( wp_logout_url( home_url( '/' ) ) ) . '">' . esc_html__( 'Abmelden', 'feldbuch-default' ) . '</a></span>';
+			$u    = wp_get_current_user();
+			$help = defined( 'FELDBUCH_URL' ) ? FELDBUCH_URL . 'assets/help.html' : home_url( '/#hilfe' );
+			if ( class_exists( 'Feldbuch_Access' ) && method_exists( 'Feldbuch_Access', 'app_url' ) ) {
+				$app = Feldbuch_Access::app_url();
+				if ( $app ) {
+					$help = $app . '#hilfe';
+				}
+			}
+			return '<span class="fbd-account"><span class="fbd-user">' . esc_html( $u->display_name ) . '</span><a class="fbd-help" href="' . esc_url( $help ) . '">' . esc_html__( 'Hilfe', 'feldbuch-default' ) . '</a><a href="' . esc_url( wp_logout_url( home_url( '/' ) ) ) . '">' . esc_html__( 'Abmelden', 'feldbuch-default' ) . '</a></span>';
 		}
 		global $wp;
 		$here = home_url( add_query_arg( array(), $wp->request ?? '' ) );
