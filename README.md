@@ -5,6 +5,7 @@ Schlankes Block-Theme im Erdton-Design (Sand, Waldgrün) für Seiten mit dem Plu
 - Block-Theme (Full Site Editing), ab WordPress 6.4
 - Seitenvorlage **"Feldbuch (volle Breite)"**: Kopfleiste und die Feldbuch-App auf ganzer Breite, ohne Seitentitel
 - **Stile** unter Design > Editor > Stile: Wald (Standard), Wald & Rot, Weinrot, Nacht, Kornfeld. Das Feldbuch-Plugin übernimmt die Farben des gewählten Stils.
+- **Einzelbeiträge** zeigen Beitragsbild, Titel, Datum und eine sichtbare Hinweisbox „Was bedeutet das?“.
 - Aktualisiert sich selbst aus GitHub-Releases (Repo muss öffentlich sein)
 
 ## Installation
@@ -22,6 +23,12 @@ Workflow "Release veröffentlichen" (Actions) mit Version und "freigeben" starte
 ## 0.4.0 – agridoc
 
 Logo (hell/dunkel; „Nacht" zeigt die dunkle Variante) in der Kopfleiste, Favicon, Muster „agridoc Startseite" mit Illustration (im Editor unter Muster einfügen). Der Theme-Slug `feldbuch-default` bleibt.
+
+## 0.17.1 – Einzelbeitrag mit Bild und sichtbarer Hinweisbox
+
+- Einzelbeiträge zeigen das Beitragsbild, den Titel, das Datum und den Inhalt.
+- Die Hinweisbox „Was bedeutet das?“ ist auf Sand dunkel mit roter linker Kante sichtbar; alte Inline-Styles werden ebenfalls erfasst.
+- Keine Datenbank- oder Plugin-Änderung.
 
 ## 0.17.0 – Versionsgleichstand
 
