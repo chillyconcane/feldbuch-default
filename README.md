@@ -24,6 +24,12 @@ Workflow "Release veröffentlichen" (Actions) mit Version und "freigeben" starte
 
 Logo (hell/dunkel; „Nacht" zeigt die dunkle Variante) in der Kopfleiste, Favicon, Muster „agridoc Startseite" mit Illustration (im Editor unter Muster einfügen). Der Theme-Slug `feldbuch-default` bleibt.
 
+## 0.17.1 – Einzelbeitrag mit Bild und sichtbarer Hinweisbox
+
+- Einzelbeiträge zeigen das Beitragsbild, den Titel, das Datum und den Inhalt.
+- Die Hinweisbox „Was bedeutet das?“ ist auf Sand dunkel mit roter linker Kante sichtbar; alte Inline-Styles werden ebenfalls erfasst.
+- Keine Datenbank- oder Plugin-Änderung.
+
 ## 0.17.0 – Versionsgleichstand
 
 Keine Änderung am Aussehen. Theme und Plugin tragen dieselbe Versionsnummer.
