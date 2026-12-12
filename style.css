@@ -56,6 +56,10 @@ body{-webkit-font-smoothing:antialiased}
 .fbd-nav li a:hover,.fbd-nav li.current-menu-item>a,.fbd-nav li.current-menu-parent>a,.fbd-nav li.current-menu-ancestor>a,.fbd-nav li a[aria-current=page]{border-left-color:var(--wp--preset--color--accent);background:var(--wp--preset--color--mist)}
 }
 
+/* Free-Angebot auf der Startseite */
+.fbd-free{max-width:620px;margin:18px auto 0!important;padding:14px 18px;border:1px solid var(--wp--preset--color--line);border-radius:12px;background:var(--wp--preset--color--sand);color:var(--wp--preset--color--ink)}
+.fbd-free strong{color:var(--wp--preset--color--forest)}
+
 /* Einzelbeitrag: Bild, Titel, Datum, ruhiger Lesefluss */
 .fbd-single{max-width:820px}
 .fbd-single .wp-block-post-featured-image{margin:0 0 28px}

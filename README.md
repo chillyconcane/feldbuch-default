@@ -14,6 +14,13 @@ ZIP-Datei hochladen unter Design > Themes > Theme hinzufügen, aktivieren. Auf d
 ## Release
 Workflow "Release veröffentlichen" (Actions) mit Version und "freigeben" starten. `style.css` (Version) und `functions.php` (FELDBUCH_DEFAULT_VERSION) müssen übereinstimmen.
 
+## 1.0.0 – Launch-Inhalte für agridoc.help
+
+- **Startseite:** Das Muster „agridoc Startseite“ nennt das Free-Angebot (1 Benutzer und 2 verbundene Geräte je Betrieb) und verlinkt die PWA-Anleitung.
+- **PWA-Anleitung:** Neues Muster „agridoc als App installieren“ mit Schritten für Android/Chrome, iPhone/iPad/Safari und Windows/macOS sowie Hinweisen zu Offline-Nutzung und Geräteverbindung.
+- **Hilfe:** Die Hilfeseite verlinkt die PWA-Anleitung.
+- Keine Datenbank- oder Plugin-Änderung.
+
 ## 0.3.0
 
 - Kopfleiste: Logo und Titel, Hauptmenü (im Editor pflegbar), Anmelden/Abmelden mit Nutzername (`[fbd_account]`), Handy-Menü. Auf der Vorlage „Feldbuch (volle Breite)" kommt eine schmale Kopfleiste mit Menü hinter dem Symbol.

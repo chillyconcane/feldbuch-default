@@ -17,12 +17,18 @@
 <!-- wp:paragraph {"align":"center"} -->
 <p class="has-text-align-center">Flächen, Arbeiten und Pflanzenschutz im Betrieb festhalten, für die Kontrolle ausdrucken – ohne Papierstapel.</p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph {"align":"center","className":"fbd-free"} -->
+<p class="has-text-align-center fbd-free"><strong>Einpersonenbetrieb gratis:</strong> 1 Benutzer und 2 verbundene Geräte je Betrieb. Keine Kreditkarte, keine versteckten Kosten.</p>
+<!-- /wp:paragraph -->
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons"><!-- wp:button -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/wp-login.php">Anmelden</a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/funktionen/">Funktionen ansehen</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/hilfe/app-installieren/">App installieren</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
