@@ -14,6 +14,11 @@ ZIP-Datei hochladen unter Design > Themes > Theme hinzufügen, aktivieren. Auf d
 ## Release
 Workflow "Release veröffentlichen" (Actions) mit Version und "freigeben" starten. `style.css` (Version) und `functions.php` (FELDBUCH_DEFAULT_VERSION) müssen übereinstimmen.
 
+## 1.0.1 – Einzelbeitrag zentriert
+
+- **Einzelbeitragsseite:** Der Inhalt stand links am Rand, weil `.fbd-single` zwar eine Höchstbreite hatte, aber nicht zentriert war und keinen seitlichen Abstand bekam. Jetzt zentriert (`margin:auto`) mit 20 px Abstand links und rechts, auch auf schmalen Geräten. Betrifft alle Einzelbeiträge, nicht die Seiten.
+- Keine Änderung an Vorlagen, Mustern oder Datenbank.
+
 ## 1.0.0 – Launch-Inhalte für agridoc.help
 
 - **Startseite:** Das Muster „agridoc Startseite“ nennt das Free-Angebot (1 Benutzer und 2 verbundene Geräte je Betrieb) und verlinkt die PWA-Anleitung.
